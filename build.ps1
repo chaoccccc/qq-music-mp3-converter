@@ -40,8 +40,18 @@ if (-not (Test-Path $hookJs)) {
     Write-Error "未找到 hook_qq_music.js"
 }
 
-# 3. PyInstaller 打包（onefile）
+# 3. 生成图标（如不存在）
+$iconPy = Join-Path $Root "scripts\make_icon.py"
+$icon = Join-Path $Root "app.ico"
+if (-not (Test-Path $icon)) {
+    python $iconPy
+}
+$versionFile = Join-Path $Root "version.txt"
+
+# 4. PyInstaller 打包（onefile + 图标 + 版本信息）
 python -m PyInstaller --noconfirm --clean --onefile --name "QQMusicMP3Converter" `
+    --icon "$icon" `
+    --version-file "$versionFile" `
     --add-binary "$binDir\qmc-decoder.exe;." `
     --add-data "$hookJs;." `
     --collect-submodules qqmusic `

@@ -2,6 +2,25 @@
 
 将 QQ 音乐下载的加密音频文件（`.mgg` / `.mflac` / `.qmc*` 等）转换为通用 MP3 格式。
 
+> GitHub 仓库：https://github.com/chaoccccc/qq-music-mp3-converter
+> Releases（Windows 单文件 exe 下载）：https://github.com/chaoccccc/qq-music-mp3-converter/releases
+
+## 快速开始（exe 方式）
+
+1. 从 [Releases](https://github.com/chaoccccc/qq-music-mp3-converter/releases) 下载 `QQMusicMP3Converter.exe`；
+2. 安装 [ffmpeg](https://ffmpeg.org/download.html) 并加入 PATH（或用 `--ffmpeg`/`--ffprobe` 指定路径）；
+3. 运行：
+
+```powershell
+# 批量两步转换（默认输入 QQ 音乐下载目录）
+QQMusicMP3Converter.exe batch -i "C:\Users\你的用户名\Music\VipSongsDownload" -o "C:\Users\你的用户名\Music\VipSongsDownload_MP3"
+
+# 持续监控：新文件稳定后自动转换
+QQMusicMP3Converter.exe monitor -i "C:\Users\你的用户名\Music\VipSongsDownload" -o "C:\Users\你的用户名\Music\VipSongsDownload_MP3"
+```
+
+> exe 已内置 qmc-decoder.exe，无需安装 Python；ffmpeg 体积大（约 160MB）不内置，需单独安装。
+
 ## 两步流程
 
 ```
@@ -24,6 +43,7 @@ QQ音乐加密文件  ───────────────►  中间�
 ```
 qq-music-mp3-converter/
 ├── main.py                  # 统一 CLI 入口
+├── build.ps1                # 一键打包 exe（PyInstaller）
 ├── qqmusic/
 │   ├── decrypt.py           # 第一步：解密后端（qmc / frida）
 │   ├── convert.py           # 第二步：ffmpeg 转 MP3 + 三重校验
@@ -36,11 +56,17 @@ qq-music-mp3-converter/
 └── docs/
 ```
 
-## 安装
+## 从源码运行
 
 ```powershell
-# 依赖（Frida 备选后端才需要 frida）
-pip install -r requirements.txt
+pip install -r requirements.txt   # Frida 备选后端才需要
+python main.py batch -i <输入目录> -o <输出目录>
+```
+
+## 自行打包 exe
+
+```powershell
+.\build.ps1   # 产物：dist\QQMusicMP3Converter.exe（内置 qmc-decoder）
 ```
 
 工具二进制自动探测（也可用 `--qmc-decoder` / `--ffmpeg` / `--ffprobe` 指定）：

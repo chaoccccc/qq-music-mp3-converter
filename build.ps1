@@ -7,6 +7,14 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $Root
 
+# 0. 本机打包环境（手动安装的 PyInstaller 与临时目录补丁）
+if (Test-Path "F:\work\_analysis\pysite") {
+    $env:PYTHONPATH = "F:\work\_analysis\pysite;F:\work\_analysis\pyenv\site"
+}
+$env:TMP = Join-Path $Root "build_tmp"
+$env:TEMP = $env:TMP
+New-Item -ItemType Directory -Force -Path $env:TMP | Out-Null
+
 # 1. 检查 PyInstaller
 python -m PyInstaller --version | Out-Null
 if ($LASTEXITCODE -ne 0) {

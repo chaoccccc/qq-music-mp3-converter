@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# 运行时产物
+runtime/
+logs/
+
+# 二进制工具（不提交，build.ps1 会自动收集）
+bin/
+
+# 归档项目中的构建产物
+vendor/qmc-decoder/target/
+vendor/qmc-decoder/.git/
+vendor/qmc-decoder/.github/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 测试/临时
+*.log

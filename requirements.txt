@@ -1,0 +1,2 @@
+# 第二步（convert）需要 ffmpeg；Frida 备选后端需要 frida
+frida>=16.0
